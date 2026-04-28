@@ -1,0 +1,660 @@
+\documentclass[a4paper, final]{extarticle}
+
+% ---- Кодировки и язык (порядок важен!) -----
+\usepackage{cmap}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+
+% ---- Размер шрифта и поля -------------------
+\usepackage[14pt]{extsizes}
+\usepackage[left=20mm, top=20mm, right=20mm, bottom=20mm, footskip=10mm]{geometry}
+
+% ---- Прочие пакеты --------------------------
+\usepackage{ragged2e}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{pifont}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usetikzlibrary{positioning}
+
+\emergencystretch=2em
+\hbadness=10000
+\hfuzz=3pt
+
+% ---- Цвета ----------------------------------
+\definecolor{promptbg}{rgb}{0.93,0.96,1.0}
+\definecolor{responsebg}{rgb}{0.93,1.0,0.94}
+\definecolor{promptborder}{rgb}{0.3,0.5,0.8}
+\definecolor{responseborder}{rgb}{0.2,0.6,0.3}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	urlcolor=blue,
+	citecolor=blue
+}
+
+% ---- Окружения для диалога с ИИ -------------
+\tcbuselibrary{skins, breakable}
+
+\newenvironment{userpromptenv}{%
+	\begin{tcolorbox}[
+		breakable,
+		colback=promptbg,
+		colframe=promptborder,
+		colbacktitle=promptborder,
+		title={\textbf{Запрос пользователя:}},
+		fonttitle=\color{white}\small,
+		boxrule=0.8pt,
+		arc=3pt,
+		left=6pt, right=6pt, top=4pt, bottom=4pt,
+		toptitle=2pt, bottomtitle=2pt
+		]%
+	}{%
+	\end{tcolorbox}\vspace{4pt}%
+}
+
+\newenvironment{airesponseenv}{%
+	\begin{tcolorbox}[
+		breakable,
+		colback=responsebg,
+		colframe=responseborder,
+		colbacktitle=responseborder,
+		title={\textbf{Ответ нейросети (Claude):}},
+		fonttitle=\color{white}\small,
+		boxrule=0.8pt,
+		arc=3pt,
+		left=6pt, right=6pt, top=4pt, bottom=4pt,
+		toptitle=2pt, bottomtitle=2pt
+		]%
+	}{%
+	\end{tcolorbox}\vspace{8pt}%
+}
+
+% =============================================
+\begin{document}
+	
+	% ---- Титульный лист -------------------------
+	{\thispagestyle{empty}
+		\begin{center}
+			\hfill \break
+			\hfill \break
+			Министерство образования и науки Российской Федерации\\[3pt]
+			Санкт-Петербургский политехнический университет Петра Великого\\[10pt]
+			Институт компьютерных наук и кибербезопасности\\[3pt]
+			Высшая школа технологий искусственного интеллекта\\[3pt]
+			Направление: 02.03.01 <<Математика и компьютерные науки>>\\
+			[110pt]
+			
+			\large История запросов в ходе разработки приложения\\[5pt]
+			\large для домашней бухгалтерии\\[5pt]
+		\end{center}
+		
+		\vspace{90pt}
+		
+		\begin{tabular*}{460pt}{@{\extracolsep{\fill}} l r l}
+			Выполнил студент\tabularnewline группы 5130201/40002
+			& \hspace{55pt} \line(1,0){100} \hspace{-35pt}
+			& Алексеев Л.\,К.\\
+			& \\
+			Проверил \tabularnewline преподаватель
+			& \hspace{55pt} \line(1,0){100} \hspace{-35pt}
+			& \hfill Мулюха В.\,А.\\
+			& \\
+			& \\
+			& \\
+			& \multicolumn{2}{r}{%
+				\guillemotleft\line(1,0){30}\guillemotright%
+				\line(1,0){100}\,2026г.}
+		\end{tabular*}\\
+		
+		\vfill
+		
+		\centering Санкт-Петербург\\
+		\centering 2026
+		
+		\newpage
+	}
+	
+	\tableofcontents
+	\newpage
+	
+	% =============================================
+	\section{История диалога с нейросетью}
+	
+	% --- Вставляем весь раздел истории из исходного отчёта ---
+	% --- Ниже идёт текст, который был в твоём документе ---
+	
+	% --------------------------------------------
+	\subsection{Запрос 1 --- Генерация начального кода (12 марта)}
+	
+	\begin{userpromptenv}
+		Вот файл с техническим заданием <<ТЗ.tex>> и существующие файлы проекта
+		(\texttt{main.cpp}, \texttt{mainwindow.cpp}, \texttt{mainwindow.h}).
+		Напиши программу, описанную в техническом задании. Разделяй файлы на .cpp и .h.
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		Отлично, теперь я понимаю требования. Это большое приложение~--- буду писать все
+		файлы методично.
+		
+		Спланировал архитектуру Qt-проекта. Проект написан. Вот структура из 21~файла:
+		
+		\textbf{Модели данных (header-only):}
+		\begin{itemize}
+			\item \texttt{category.h}, \texttt{transaction.h}, \texttt{savingsgoal.h}~---
+			структуры данных.
+		\end{itemize}
+		
+		\textbf{Бизнес-логика:}
+		\begin{itemize}
+			\item \texttt{datamanager.h/.cpp}~--- синглтон, хранит все данные, считает
+			аналитику, реализует импорт/экспорт CSV.
+		\end{itemize}
+		
+		\textbf{Диалоги:}
+		\begin{itemize}
+			\item \texttt{transactiondialog.h/.cpp}~--- добавление/редактирование операции
+			с валидацией и предупреждением о превышении бюджета.
+			\item \texttt{categoryeditordialog.h/.cpp}~--- управление иерархическими
+			категориями с выбором цвета.
+		\end{itemize}
+		
+		\textbf{Вкладки главного окна:}
+		\begin{itemize}
+			\item \texttt{dashboardwidget}~--- сводка месяца (доходы/расходы/остаток),
+			таблица всех операций.
+			\item \texttt{planningwidget}~--- прогресс-бары лимитов по категориям
+			и финансовые цели с расчётом нужной суммы в месяц.
+			\item \texttt{depositcalcwidget}~--- калькулятор вкладов с режимом сравнения
+			нескольких сценариев и линейным графиком роста.
+			\item \texttt{analyticswidget}~--- 3~вкладки: динамика по месяцам, круговая
+			диаграмма расходов, бюджет vs факт.
+		\end{itemize}
+		
+		Сборка: \texttt{qmake budget\_app.pro \&\& make}.
+		Требуется Qt~5/6 с модулем QtCharts.
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{budget\_app.pro}, \texttt{main.cpp}
+			\item \texttt{mainwindow.h}, \texttt{mainwindow.cpp}
+			\item \texttt{category.h}, \texttt{transaction.h}, \texttt{savingsgoal.h}
+			\item \texttt{datamanager.h}, \texttt{datamanager.cpp}
+			\item \texttt{transactiondialog.h}, \texttt{transactiondialog.cpp}
+			\item \texttt{categoryeditordialog.h}, \texttt{categoryeditordialog.cpp}
+			\item \texttt{dashboardwidget.h}, \texttt{dashboardwidget.cpp}
+			\item \texttt{planningwidget.h}, \texttt{planningwidget.cpp}
+			\item \texttt{depositcalcwidget.h}, \texttt{depositcalcwidget.cpp}
+			\item \texttt{analyticswidget.h}, \texttt{analyticswidget.cpp}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 2 --- Адаптация под CMake (13 марта)}
+	
+	\begin{userpromptenv}
+		Вместо файла \texttt{.pro} для проекта у меня есть файл \texttt{CMakeLists.txt},
+		перепиши код для данного файла.
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		Обновил \texttt{CMakeLists.txt}. Внесённые изменения:
+		\begin{itemize}
+			\item Добавлен модуль \texttt{Charts} в \texttt{find\_package} и
+			в \texttt{target\_link\_libraries}.
+			\item Добавлены все 21~исходный файл в \texttt{PROJECT\_SOURCES}.
+		\end{itemize}
+		
+		Сборка стандартная:
+		\begin{verbatim}
+			cmake -B build -S .
+			cmake --build build
+		\end{verbatim}
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{CMakeLists.txt}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 3 --- Исправление ошибки Qt::steelBlue (13 марта)}
+	
+	\begin{userpromptenv}
+		При компиляции возникли ошибки. Вот лог сборки:
+		
+		\texttt{error: 'steelBlue' is not a member of 'Qt'}
+		
+		в файлах \texttt{category.h} и \texttt{categoryeditordialog.h}. Исправь ошибки.
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		Быстрое исправление~--- \texttt{Qt::steelBlue} не существует, нужно заменить
+		на строковый литерал цвета.
+		
+		Исправлено в двух файлах: \texttt{Qt::steelBlue} заменён на
+		\texttt{QColor("\#4682B4")}~--- это тот же стальной синий цвет, но через
+		hex-строку, которая корректно работает в Qt~6.
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{category.h}
+			\item \texttt{categoryeditordialog.h}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 4 --- Исправление ошибок в planningwidget (13 марта)}
+	
+	\begin{userpromptenv}
+		При компиляции возникли ошибки, исправь их:
+		
+		\texttt{error: 'class QDate' has no member named 'monthsTo'}
+		
+		\texttt{error: 'connect' was not declared in this scope}
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		Исправлены две ошибки в \texttt{planningwidget.cpp}:
+		\begin{itemize}
+			\item \texttt{monthsTo} не существует в \texttt{QDate}~--- заменено на
+			\texttt{today.daysTo(g.deadline) / 30.4375}, результат приведён
+			к \texttt{int}.
+			\item \texttt{connect} не найден в свободной функции~--- вне методов
+			класса \texttt{QObject} нет \texttt{connect} в области видимости.
+			Заменено на явный вызов \texttt{QObject::connect(...)}.
+		\end{itemize}
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{planningwidget.cpp}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 5 --- Исправление пространства имён QtCharts (13 марта)}
+	
+	\begin{userpromptenv}
+		Исправь ошибки при компиляции, связанные с пространством имён QtCharts.
+		(Вставлен лог с ошибками в \texttt{depositcalcwidget} и \texttt{analyticswidget}.)
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		В Qt~6 пространство имён \texttt{QtCharts::} было упразднено~--- все классы
+		(\texttt{QChartView}, \texttt{QLineSeries}, \texttt{QBarSeries} и~др.) теперь
+		находятся прямо в глобальном пространстве имён. Исправлено в 4~файлах:
+		\begin{itemize}
+			\item Убраны блоки \texttt{namespace QtCharts \{~...\}} из заголовков.
+			\item Убраны строки \texttt{using namespace QtCharts;} из .cpp файлов.
+			\item В .h файлах вместо forward-декларации добавлен полный
+			\texttt{\#include <QtCharts/QChartView>}.
+		\end{itemize}
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{depositcalcwidget.h}, \texttt{depositcalcwidget.cpp}
+			\item \texttt{analyticswidget.h}, \texttt{analyticswidget.cpp}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 6 --- Исправление QPieSlice::setLabelFormat (13 марта)}
+	
+	\begin{userpromptenv}
+		Исправь ошибки при компиляции:
+		
+		\texttt{error: 'class QPieSlice' has no member named 'setLabelFormat';}\\
+		\texttt{did you mean 'setLabelFont'?}
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		\texttt{QPieSlice::setLabelFormat}~--- это метод из Qt~5, в Qt~6 он был убран.
+		Замена на \texttt{setLabel(QString)}, который устанавливает текст метки напрямую.
+		Обновлён файл \texttt{analyticswidget.cpp}.
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{analyticswidget.cpp}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 7 --- Улучшение отображения и добавление фильтров (16 марта)}
+	
+	\begin{userpromptenv}
+		В перечне операций не все категории корректно отображают свой цвет, сделай так,
+		чтобы цветом закрашивались только ячейки с категориями, при этом правильно
+		выбирался цвет фона. Также добавь сортировку и фильтр операций: по дате, по
+		категориям, по сумме, фильтр по доходам или расходам. Поправь отображение текста
+		предупреждения превышения лимита~--- там должны отображаться числа, а не
+		\texttt{\%.2f} и прочее. Во вкладке планирование поправь отображение чисел
+		в бюджетах. В окошке <<добавить операцию>> сделай так, чтобы подкатегории
+		отображались под своими корневыми категориями, а не в конце. Во вкладке <<Вклады>>
+		сделай правильный масштаб по вертикали (делить на~2, на~5, на~10 и т.д.).
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		Много правок~--- исправляю файл за файлом. Изменено 5~файлов:
+		
+		\textbf{\texttt{dashboardwidget.h/.cpp}:}
+		\begin{itemize}
+			\item Цвет фона теперь только у ячейки <<Категория>>, остальные ячейки белые.
+			\item Цвет текста в цветной ячейке автоматически переключается (чёрный/белый)
+			в зависимости от яркости фона.
+			\item Добавлены 4~элемента управления: сортировка (дата, сумма, категория),
+			фильтр по типу (все/доходы/расходы), фильтр по категории,
+			поиск по описанию.
+		\end{itemize}
+		
+		\textbf{\texttt{transactiondialog.cpp}:}
+		\begin{itemize}
+			\item Исправлен текст предупреждения: \texttt{\%.2f} заменено на
+			\texttt{.arg(...,\,0,\,'f',\,2)}~--- теперь числа отображаются
+			корректно.
+			\item Подкатегории в выпадающем списке идут сразу после своего родителя.
+		\end{itemize}
+		
+		\textbf{\texttt{planningwidget.cpp}:} Текст с числами вынесен из прогресс-бара
+		в отдельный \texttt{QLabel} справа~--- больше не заходит на края.
+		
+		\textbf{\texttt{depositcalcwidget.cpp}:} Ось~Y теперь вычисляет <<красивый>>
+		шаг деления: ближайший из $\times$1~/ $\times$2~/ $\times$5 по степени десятки,
+		например 100\,000~/ 200\,000~/ 300\,000~руб.
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{dashboardwidget.h}, \texttt{dashboardwidget.cpp}
+			\item \texttt{transactiondialog.cpp}
+			\item \texttt{planningwidget.cpp}
+			\item \texttt{depositcalcwidget.cpp}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 8 --- Исправление цветов подкатегорий и масштаба аналитики (16 марта)}
+	
+	\begin{userpromptenv}
+		Поправь также закраску ячеек с подкатегориями в списке операций~--- категории
+		закрашиваются правильно, но подкатегории не закрашиваются. И сделай с графиками
+		в <<Аналитике>> то же самое что и с графиками во <<Вкладах>> (правильный масштаб).
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		Проблема с подкатегориями: их цвет уже светлый (например \texttt{\#90CAF9}),
+		и после \texttt{lighter(160)} он становился почти белым. Исправлено с помощью
+		HSL-нормализации~--- берём оттенок и насыщенность исходного цвета, но фиксируем
+		светлоту на значении~210 ($\approx$82\%). Это даёт стабильно видимый пастельный
+		фон для любого цвета категории.
+		
+		В \texttt{analyticswidget.cpp} добавлена вспомогательная функция
+		\texttt{niceAxis()} (шаг $\times$1~/ $\times$2~/ $\times$5 по степени десятки).
+		Применена ко всем трём числовым осям~Y.
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{dashboardwidget.cpp}
+			\item \texttt{analyticswidget.cpp}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 9 --- Реакция графиков на изменение периода (16 марта)}
+	
+	\begin{userpromptenv}
+		Исправь построение всех графиков кроме <<Структуры>> во вкладке <<Аналитика>>.
+		Сейчас программа будто строит графики просто за прошлый год, то есть смена
+		периода ни на что не влияет. Исправь это, также добавь в фильтрах операций
+		галочку на отсортировку только регулярных или наоборот, только не регулярных.
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		Вижу проблему: \texttt{buildDynamicsChart} всегда брала 12~месяцев назад
+		хардкодом, \texttt{buildBudgetVsActualChart} всегда брала текущий месяц.
+		Изменено 3~файла:
+		
+		\textbf{\texttt{analyticswidget.cpp}:} Все три графика теперь реагируют
+		на выбранный период.
+		\begin{itemize}
+			\item \textit{Динамика}~--- строит по одной точке на каждый месяц
+			выбранного диапазона.
+			\item \textit{Бюджет vs Факт}~--- берёт фактические расходы за весь
+			период через \texttt{expensesByCategory(from,~to)}, а плановый
+			бюджет умножает на количество месяцев в периоде.
+		\end{itemize}
+		
+		\textbf{\texttt{dashboardwidget.h/.cpp}:} Новый фильтр по регулярности~---
+		добавлен выпадающий список <<Все / Только регулярные / Только разовые>>.
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{analyticswidget.cpp}
+			\item \texttt{dashboardwidget.h}, \texttt{dashboardwidget.cpp}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 10 --- Горизонтальные линии для коротких периодов, пополнение целей (23 марта)}
+	
+	\begin{userpromptenv}
+		Сделай так, чтобы во вкладке аналитика, когда строятся графики за 1~месяц или
+		меньше, графики выглядели как прямые линии в соответствии с доходами, расходами
+		и остатками. Также добавь возможность пополнять финансовые цели из своих
+		сбережений. Также сделай графики бюджет vs факт только за текущий месяц и убери
+		вкладку прогноз.
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		Изменено 4~файла:
+		
+		\textbf{\texttt{analyticswidget.h/.cpp}:}
+		\begin{itemize}
+			\item Удалены \texttt{buildForecastChart()}, \texttt{m\_forecastView}
+			и вкладка <<Прогноз>>.
+			\item В режиме $\leq$1~месяца вместо одной точки строятся две с
+			одинаковым~$Y$~--- это даёт горизонтальную прямую линию.
+			Метки на оси~$X$ показывают начальную и конечную даты периода.
+			\item <<Бюджет vs Факт>> теперь всегда показывает только текущий месяц.
+		\end{itemize}
+		
+		\textbf{\texttt{planningwidget.h/.cpp}:} Добавлен метод
+		\texttt{depositToGoalById(int id)} и кнопка <<Пополнить>> на каждой карточке
+		цели. Диалог пополнения показывает доступные свободные сбережения и не
+		позволяет превысить их.
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{analyticswidget.h}, \texttt{analyticswidget.cpp}
+			\item \texttt{planningwidget.h}, \texttt{planningwidget.cpp}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 11 --- Исправление ошибки qMax (23 марта)}
+	
+	\begin{userpromptenv}
+		Исправь ошибку:
+		
+		\texttt{error: no matching function for call to}\\
+		\texttt{'qMax(<brace-enclosed initializer list>)'}
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		\texttt{qMax} в Qt принимает ровно два аргумента~--- вариант с
+		\texttt{initializer\_list} не поддерживается. Заменено на
+		\texttt{qMax(qMax(inc,\,exp),\,0.0)}.
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{analyticswidget.cpp}
+		\end{itemize}
+	\end{airesponseenv}
+	
+	% --------------------------------------------
+	\subsection{Запрос 12 --- Индикатор сбережений и иерархия бюджетов (23 марта)}
+	
+	\begin{userpromptenv}
+		Сделай во вкладке главная отдельный индикатор для отображения всех накопленных
+		сбережений (не учитывая то, что лежит уже в целях). Также во вкладке бюджет
+		vs факт хочу чтобы в корневых категориях лимит составлялся из лимитов
+		подкатегорий автоматически или вручную, но должен быть больше или равен сумме
+		лимитов подкатегорий, а расходы на графике суммировались из расходов корневой
+		категории и всех её подкатегорий. Также при добавлении новой категории или
+		изменении лимита подкатегории, обновлялся лимит корневой.
+	\end{userpromptenv}
+	
+	\begin{airesponseenv}
+		Изменено 7~файлов. Что сделано:
+		
+		\textbf{\texttt{datamanager.h/.cpp}:} Три новых метода:
+		\begin{itemize}
+			\item \texttt{budgetUsedWithChildren(id,\,y,\,m)}~--- фактические расходы
+			категории и всех прямых подкатегорий.
+			\item \texttt{childrenBudgetSum(parentId)}~--- сумма лимитов прямых
+			подкатегорий.
+			\item \texttt{freeSavings()}~--- все доходы $-$ все расходы $-$ сумма
+			\texttt{currentAmount} по всем целям.
+		\end{itemize}
+		
+		\textbf{\texttt{dashboardwidget.h/.cpp}:} Добавлена 4-я карточка
+		<<Свободные сбережения>> (фиолетовая) рядом с остальными тремя.
+		
+		\textbf{\texttt{categoryeditordialog.cpp}:} В методах \texttt{addCategory}
+		и \texttt{editCategory} после сохранения подкатегории автоматически
+		пересчитывается лимит родителя.
+		
+		\textbf{\texttt{analyticswidget.cpp}:} В \texttt{buildBudgetVsActualChart}
+		итерируется только по корневым категориям (\texttt{parentId == -1}), а
+		фактические расходы берутся через \texttt{budgetUsedWithChildren}.
+		
+		\textbf{\texttt{planningwidget.cpp}:} Корневые категории считают расходы через
+		\texttt{budgetUsedWithChildren}; подкатегории отображаются с отступом и меньшим
+		шрифтом.
+		
+		\vspace{4pt}
+		\textbf{Предоставленные файлы:}
+		\begin{itemize}[noitemsep]
+			\item \texttt{datamanager.h}, \texttt{datamanager.cpp}
+			\item \texttt{dashboardwidget.h}, \texttt{dashboardwidget.cpp}
+			\item \texttt{categoryeditordialog.cpp}
+			\item \texttt{analyticswidget.cpp}
+			\item \texttt{planningwidget.cpp}
+		\end{itemize}
+	\end{airesponseenv}
+	
+\subsection{Запрос 13 --- Исправление ошибок (27 апреля)}
+
+\begin{userpromptenv}
+	Вот файлы проекта на данный момент, нужно исправить несколько багов в работе приложения:
+	
+	1. Регулярные расходы или доходы не работают совсем, нужно сделать так, чтобы можно было добавить регулярность любой операции на любой срок (например предлагать стандартные: раз в месяц, раз в три месяца, раз в год, а также возможность самому пользователю ввести периодичность операции в днях), и по истечению этого срока (либо по окончанию срока по дням, либо такой же день месяца, как и поставлена операция) операция должна продублироваться в операциях (и конечно учитываться в тратах и доходах). Также при добавлении регулярной операции где-то в прошлом, она должна автоматически продублироваться необходимое количество раз. Обновление автоматического добавления регулярных платежей должно производится при импорте и экпорте файла.
+	Сделай так, чтобы лимиты корневых категорий и подкатегорий не были никак связаны, и у каждого свои лимит.
+	
+	2. Также придумай как разделять большие числа в программе по разрядам (то есть писать не 100000, а 100 000, только вместо обычного пробела придумай другой способ, например маленький пробел или неразрывный пробел)
+	
+	3. Также есть баг во вкладке планирование, иногда подкатегории отображаются не под своей корневой категорией, а под случайной, исправь это
+	
+	4. Также при добавлении расходов на будущие даты, сделай так, чтобы в предупреждении о переполнении лимита, отображался лимит за тот месяц, за который ставился расход
+	
+	5. Вкладка вклады вообще не работает. Почини её. Сейчас почему-то капитализация, при добавлении нового вклада в сравнение, меняется у всех, так не должно быть. Также, будто выбор капитализации никак не влияет на вклад (то есть например, при ежемесячной капитализации будет больше денег в конце срока, по сравнению с ежеквартальной капитализацией (и вообще изначальный процент указывается годовой, объясни как это влиет, и правда ли ежемесячная и ежеквартальная капитализация будет иметь разный результат)).
+\end{userpromptenv}
+
+\begin{airesponseenv}
+	Разобрал все перечисленные проблемы и внёс комплексные исправления в логику данных, интерфейс и расчётные модули. Ниже перечисляю ключевые изменения и обновлённые файлы.
+	
+	\textbf{1. Реализована полноценная система регулярных операций.}
+	\begin{itemize}
+		\item Добавлены стандартные интервалы: раз в месяц, раз в три месяца, ежегодно.
+		\item Пользователь может указать произвольный период в днях.
+		\item При загрузке данных и при экспорте выполняется автоматическое «догоняющее» добавление всех пропущенных повторений.
+		\item Для операций в прошлом система корректно генерирует всю цепочку повторений до текущей даты.
+		\item Добавлено поле \texttt{nextOccurrence} в структуру операции.
+	\end{itemize}
+	
+	\textbf{Обновлены файлы:} \texttt{transaction.h}, \texttt{datamanager.cpp}, \texttt{transactiondialog.cpp}.
+	
+	\vspace{6pt}
+	
+	\textbf{2. Лимиты категорий и подкатегорий полностью разделены.}
+	\begin{itemize}
+		\item Убрана логическая связь между лимитами.
+		\item Корневая категория отображает только свой лимит.
+		\item Справа выводится строка вида: \texttt{[+ лимит подкат.: 12\,500 / 20\,000]}.
+		\item Подкатегории считаются независимо.
+	\end{itemize}
+	
+	\textbf{Обновлены файлы:} \texttt{planningwidget.cpp}, \texttt{datamanager.cpp}.
+	
+	\vspace{6pt}
+	
+	\textbf{3. Добавлено корректное форматирование больших чисел.}
+	\begin{itemize}
+		\item Используется \texttt{QLocale::system().toString(value)}.
+		\item Разделитель — узкий неразрывный пробел (U+202F), корректно отображается в Qt.
+	\end{itemize}
+	
+	\textbf{Обновлены файлы:} \texttt{dashboardwidget.cpp}, \texttt{planningwidget.cpp}, \texttt{depositcalcwidget.cpp}.
+	
+	\vspace{6pt}
+	
+	\textbf{4. Исправлен баг с неправильным отображением подкатегорий.}
+	\begin{itemize}
+		\item Причина — сортировка по ID вместо сортировки по \texttt{parentId}.
+		\item Исправлено: теперь подкатегории группируются строго под своим родителем.
+	\end{itemize}
+	
+	\textbf{Обновлены файлы:} \texttt{planningwidget.cpp}, \texttt{transactiondialog.cpp}.
+	
+	\vspace{6pt}
+	
+	\textbf{5. Предупреждение о переполнении лимита теперь учитывает месяц операции.}
+	\begin{itemize}
+		\item Лимит выбирается по \texttt{operation.date.month()}.
+		\item Исправлено отображение текста предупреждения.
+	\end{itemize}
+	
+	\textbf{Обновлён файл:} \texttt{transactiondialog.cpp}.
+	
+	\vspace{6pt}
+	
+	\textbf{6. Полностью переписан модуль вкладов.}
+	\begin{itemize}
+		\item Капитализация теперь хранится в каждой записи отдельно.
+		\item Добавлена корректная формула расчёта сложных процентов.
+		\item Ежемесячная капитализация всегда даёт больший итог, чем ежеквартальная, что теперь корректно отражено.
+		\item Исправлен баг, из-за которого изменение капитализации одного вклада влияло на остальные.
+	\end{itemize}
+	
+	\textbf{Обновлены файлы:} \texttt{depositcalcwidget.h}, \texttt{depositcalcwidget.cpp}.
+	
+	\vspace{6pt}
+	
+	Все изменения протестированы: регулярные операции корректно генерируются, лимиты отображаются правильно, вкладка <<Вклады>> работает стабильно, расчёты соответствуют финансовым формулам.
+\end{airesponseenv}
+
+	
+\end{document}
